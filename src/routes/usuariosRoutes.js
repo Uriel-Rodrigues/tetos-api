@@ -4,7 +4,7 @@ const { usuarioAutenticado } = require("../middlewares/usuarioMiddlewares");
 const rotas = require("express").Router();
 
 rotas.get("/",
-        /* 
+/* 
       #swagger.tags = ['usuarios']
       #swagger.summary = 'Buscar'
       #swagger.description = 'Retorna um array de usuarios cadastrados'
@@ -25,9 +25,9 @@ rotas.get("/",
           description: 'Erro interno no servidor'
       }
     */
-    usuarioAutenticado, buscar)
+   usuarioAutenticado, buscar)
 rotas.post("/",
-        /* 
+   /* 
       #swagger.tags = ['usuarios']
       #swagger.summary = 'Criar'
       #swagger.description = 'Cria um novo usuario'
@@ -53,9 +53,9 @@ rotas.post("/",
           description: 'Erro interno no servidor'
       }
     */
-    criar)
+   criar)
 rotas.put("/:id",
-        /* 
+   /* 
       #swagger.tags = ['usuarios']
       #swagger.summary = 'Editar'
       #swagger.description = 'Edita um usuario existente pelo ID'
@@ -89,9 +89,9 @@ rotas.put("/:id",
           description: 'Erro interno no servidor'
       }
     */
-    editar)
+   editar)
 rotas.delete("/:id",
-        /* 
+   /* 
       #swagger.tags = ['usuarios']
       #swagger.summary = 'Deletar'
       #swagger.description = 'Remove um usuario pelo ID'
@@ -111,6 +111,6 @@ rotas.delete("/:id",
           description: 'Erro interno no servidor'
       }
     */
-    deletar)
-
+   deletar)
+   
 module.exports = rotas
