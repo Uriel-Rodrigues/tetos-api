@@ -1,5 +1,5 @@
 function validarDados (req, res, next){
-    const {nome,telefone, cfpf_cnpj} = req.body;
+    const {nome,telefone, cpf_cnpj} = req.body;
 
     if(!nome) {
         res.json({
@@ -13,10 +13,10 @@ function validarDados (req, res, next){
             description: "coluna telefone nao informada"
         })
     }
-    if(!cfpf_cnpj) {
+    if(!cpf_cnpj) {
         res.json({
             type: "warning",
-            description: "coluna cfpf_cnpj nao informada"
+            description: "coluna cpf_cnpj nao informada"
         })
     }
     
