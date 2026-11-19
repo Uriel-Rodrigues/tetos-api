@@ -5,7 +5,6 @@ const jwt = require("jsonwebtoken")
 // buscar registros na tabela usuarios 
 async function buscar (req, res) {
     try {
-        const {senha} = req.body
         const linhas = await PRISMA.usuarios.findMany({
             include: {
                 nivel: {

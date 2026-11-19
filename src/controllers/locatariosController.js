@@ -19,6 +19,20 @@ async function buscar (req, res) {
 async function criar (req, res) {
     try {
         const {nome, telefone, cpf_cnpj} = req.body;
+        const documentoExiste = await PRISMA.locatarios.count({
+            where: {
+                cpf_cnpj: cpf_cnpj
+            }
+        })
+
+        if (documentoExiste) {
+            res.status(409).json({
+                type:"warning",
+                description: "CPF ou CNPJ ja cadastrado"
+
+            })
+            return;
+        }
         const sql = await PRISMA.locatarios.create({
             data:{
                 nome: nome,
@@ -44,8 +58,23 @@ async function criar (req, res) {
 // editar registros na tabela locatarios 
 async function editar (req, res) {
     try {
-        const dados = req.body;
+        const {dados, cpf_cnpj} = req.body;
         const {id} = req.params
+        const documentoExiste = await PRISMA.locatarios.count({
+            where: {
+                cpf_cnpj: cpf_cnpj
+            }
+        })
+
+        if (documentoExiste) {
+            res.status(409).json({
+                type:"warning",
+                description: "CPF ou CNPJ ja cadastrado"
+
+            })
+            return;
+        }
+
         const sql = await PRISMA.locatarios.update({
             where: {id},
             data:dados
