@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors")
+const path = require("path")
 const niveisRoutes = require("./src/routes/niveisRoutes")
 const imoveisTipoRoutes = require("./src/routes/imoveisTipoRoutes")
 const usuariosRoutes = require("./src/routes/usuariosRoutes")
@@ -23,6 +24,9 @@ app.use(express.json()); //transforma o JSON do corpo da requisição em js
 app.get("/", (req, res) => {
     res.redirect("/docs");
 });
+
+// liberar acesso a pasta uploads a partir da url por padrão o express nao libera acesso as pastas internas
+app.use('/uploads', express.static (path.join(__dirname, 'uploads')))
 //linhas copiasdad swagger-ui-expres
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
