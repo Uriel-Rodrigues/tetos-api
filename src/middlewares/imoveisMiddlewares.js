@@ -1,8 +1,6 @@
 //resalizar import nativo de biblioteca para realizar o deletar das ima
 const fs = require("fs")
 
-
-
 function validarDados(req, res, next) {
     const colunas = [
         "logradouro",

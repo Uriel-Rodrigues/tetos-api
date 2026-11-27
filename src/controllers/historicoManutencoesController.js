@@ -3,7 +3,15 @@ const PRISMA = require("../services");
 // buscar registros na tabela historico_manutencoes 
 async function buscar (req, res) {
     try {
-        const linhas = await PRISMA.historico_manutencoes.findMany()
+        const linhas = await PRISMA.historico_manutencoes.findMany({
+            include: {
+                imoveis: {
+                    select: {
+                        matricula: true
+                    }
+                }
+            }
+        })
 
         res.json(linhas)
 

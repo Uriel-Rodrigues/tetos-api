@@ -167,7 +167,7 @@ rotas.put("/:id",
           description: 'Erro interno no servidor'
       }
     */
-    validarDados, editar)
+    upload.single('imagem'), validarDados, editar)
 rotas.delete("/:id",
         /* 
       #swagger.tags = ['imoveis']

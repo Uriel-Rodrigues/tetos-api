@@ -73,6 +73,9 @@ const PRISMA = require("../services");
 
 // criar registros na tabela imoveis 
 async function criar(req, res) {
+
+    console.log("BODY:", req.body);
+    console.log("FILE:", req.file);
     try {
         const dados = req.body;
         const arquivo = req.file
@@ -80,15 +83,15 @@ async function criar(req, res) {
         const sql = await PRISMA.imoveis.create({
             data: {
                 ...dados,
+                matricula:Number(dados.matricula),
                 quartos: Number(dados.quartos),
                 banheiros: Number(dados.banheiros),
                 suites: Number(dados.suites),
                 garagens: Number(dados.garagens),
                 metragem: Number(dados.metragem),
                 valor_aluguel: Number(dados.valor_aluguel),
-                imagem: `/uploads/imoveis/${arquivo.filename}`
-
-
+                valor_condominio: Number(dados.valor_condominio),
+                imagem: arquivo ? `/uploads/imoveis/${arquivo.filename}`:null
             }
         })
 
@@ -110,10 +113,25 @@ async function criar(req, res) {
 async function editar(req, res) {
     try {
         const dados = req.body;
+        const arquivo = req.file
+
         const { id } = req.params
+  
         const sql = await PRISMA.imoveis.update({
             where: { id },
-            data: dados
+            data: {
+                ...dados,
+                matricula:Number(dados.matricula),
+                quartos: Number(dados.quartos),
+                banheiros: Number(dados.banheiros),
+                suites: Number(dados.suites),
+                garagens: Number(dados.garagens),
+                metragem: Number(dados.metragem),
+                valor_aluguel: Number(dados.valor_aluguel),
+                valor_condominio: Number(dados.valor_condominio),
+                imagem: arquivo ? `/uploads/imoveis/${arquivo.filename}`:null
+            
+            }
         })
 
         res.json({
